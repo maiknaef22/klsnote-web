@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>KLSnote</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="config.js"></script>
+</head>
+<body>
+
+  <!-- Einrichtung -->
+  <section id="setup" class="screen hidden">
+    <div class="card">
+      <h1>KLSnote</h1>
+      <p style="color:var(--muted);margin-top:-8px">Bitte mit deinem Benutzernamen oder deiner E-Mail-Adresse anmelden.</p>
+      <label>Benutzername oder E-Mail-Adresse
+        <input id="userInput" type="email" inputmode="email" placeholder="z. B. hans.muster oder hans@firma.ch" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username">
+      </label>
+      <label id="pinRow">PIN (falls vergeben)
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="leer lassen, wenn kein PIN" autocomplete="off">
+      </label>
+      <details>
+        <summary>Server (normalerweise nicht ändern)</summary>
+        <label>Web-App-URL
+          <input id="urlInput" autocomplete="off">
+        </label>
+      </details>
+      <label id="keepAllRow" class="check hidden"><input id="keepAll" type="checkbox"> Alle Dokumente in diesem Browser speichern<small>für Offline-Nutzung und die Suche in allen Dokumenten. Ohne Haken wird ein Dokument erst beim Öffnen geladen.</small></label>
+      <p id="setupMsg" class="msg"></p>
+      <p id="appVer" style="color:var(--muted);font-size:13px;margin:0"></p>
+      <div class="row">
+        <button id="setupCancel" class="secondary hidden">Abbrechen</button>
+        <button id="setupSave">Anmelden</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dokumentliste -->
+  <section id="main" class="screen hidden">
+    <header>
+      <h1>KLSnote</h1>
+      <div class="tabs">
+        <button id="tabDocs" class="tab on">Dokumente</button>
+        <button id="tabBms" class="tab">🔖 Lesezeichen</button>
+        <button id="tabFav" class="tab">⭐ Favoriten</button>
+      </div>
+      <button id="viewBtn" class="secondary viewbtn" title="Als Kacheln anzeigen">▦</button>
+      <input id="search" type="search" placeholder="Suchen …">
+      <span id="userBadge" class="userbadge hidden"></span>
+      <span id="status"></span>
+      <button id="syncBtn" title="Jetzt synchronisieren">⟳</button>
+      <button id="settingsBtn" class="secondary" title="Benutzer / Einstellungen">⚙</button>
+    </header>
+    <div id="updBar" class="updbar hidden"></div>
+    <div id="list"></div>
+  </section>
+
+  <!-- PDF-Ansicht -->
+  <section id="viewer" class="screen hidden">
+    <header>
+      <button id="backBtn" class="secondary">‹ Zurück</button>
+      <button id="favBtn" class="secondary favbtn" title="Zu Favoriten">☆</button>
+      <button id="mkBtn" class="secondary mkbtn" title="Eigenes Lesezeichen anlegen (nur dieses Tablet)">📍+</button>
+      <button id="noteBtn" class="secondary notebtn" title="Meine Kommentare">💬</button>
+      <h2 id="docTitle"></h2>
+      <button id="wholeBtn" class="secondary hidden">Ganzes Dokument</button>
+      <button id="fullBtn" class="secondary hidden">⤢ Vollbild</button>
+      <button id="lockBtn" class="secondary lockbtn" title="Seitensperre">📄 1 Seite</button>
+      <button id="zoomOut" class="secondary">−</button>
+      <span id="zoomVal">100 %</span>
+      <button id="zoomIn" class="secondary">+</button>
+    </header>
+    <div id="legend" class="legend hidden"></div>
+    <div id="pages"></div>
+    <div id="pgBar" class="hidden"><input id="pgSlider" type="range" min="1" max="1" value="1" aria-label="Seite wählen"><span id="pgLabel">Seite 1</span></div>
+    <aside id="notePanel" class="hidden"></aside>
+    <div id="placeHint" class="hidden"><span>💬 Tippe auf die Stelle im Dokument, wo der Kommentar hin soll.</span><button id="placeCancel" class="secondary">Abbrechen</button></div>
+    <div id="mkLine" class="hidden" data-label="▶ Anfang"></div>
+    <div id="mkBar" class="hidden"><span id="mkText"></span><button id="mkOk">Anfang hier</button><button id="mkCancel" class="secondary">Abbrechen</button></div>
+  </section>
+
+  <div id="noteDlg" class="hidden">
+    <div class="ndbox">
+      <h3>💬 Kommentar</h3>
+      <p id="noteWhere" class="ndwhere"></p>
+      <p id="noteQuote" class="ndquote hidden"></p>
+      <p id="noteAuthor" class="ndauthor hidden"></p>
+      <textarea id="noteText" rows="6" placeholder="Dein Kommentar … (nur für dich sichtbar)"></textarea>
+      <label id="noteShareRow" class="ndshare hidden">Sichtbar für <select id="noteShare"></select></label>
+      <p id="noteDate" class="nddate"></p>
+      <div class="row"><button id="noteDel" class="secondary danger">🗑 Löschen</button><span style="flex:1"></span><button id="noteCancel" class="secondary">Abbrechen</button><button id="noteSave">Speichern</button></div>
+    </div>
+  </div>
+  <button id="selBtn" class="hidden">💬 Kommentieren</button>
+  <div id="syncToast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
