@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KLSnote – Anleitung Web</title><style>*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1f2a22;background:#f4f6f2}
+main{max-width:860px;margin:0 auto;padding:18px 18px 60px;background:#fff;min-height:100vh}
+nav.top{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 0;margin-bottom:6px;background:#fff;border-bottom:1px solid #e3e7e1}
+nav.top a{padding:6px 12px;border-radius:8px;background:#eef4ee;color:#2e6b3a;text-decoration:none;font-weight:600;font-size:14px}
+nav.top a.on{background:#2e6b3a;color:#fff}nav.top select{margin-left:auto;max-width:55%;padding:6px;border-radius:8px;border:1px solid #cfd8cc;font-size:14px}
+h1{font-size:26px;margin:14px 0 4px;color:#2e6b3a}h2{font-size:21px;margin:34px 0 8px;padding-top:8px;border-top:2px solid #e3e7e1;color:#2e6b3a}h3{font-size:17px;margin:22px 0 6px}
+.stand{color:#6b766d;font-size:14px;margin:0 0 14px}img{max-width:100%;height:auto;border:1px solid #dfe5dc;border-radius:8px;margin:6px 0 10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:15px;display:block;overflow-x:auto}th,td{border:1px solid #dfe5dc;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef4ee}code{background:#f0f2ee;padding:1px 4px;border-radius:4px;font-size:14px}li{margin:3px 0}</style></head><body><main><nav class="top"><a href="tablet.html" class="">Tablet</a><a href="web.html" class="on">Web für Kantonsmitarbeiter</a><select onchange="if(this.value)location.hash=this.value"><option value="">Kapitel …</option><option value="#k0">Zugang und Anmeldung</option><option value="#k1">Eigene Dokumente</option><option value="#k2">Kommentare und Abschnitte freigeben</option><option value="#k3">Arbeiten im Dokument</option><option value="#k4">Vergleichen und Kommentare übernehmen</option><option value="#k5">Tipps und Probleme</option></select></nav><h1>KLSnote – Anleitung Web für Kantonsmitarbeiter</h1>
+<p class="stand">Stand 16.12.2026</p>
+<p>Die Browser-Version von KLSnote zeigt dieselben Dokumente wie das Tablet und bietet Kantonsmitarbeitern zusätzlich: eigene PDFs hochladen, Dokumente, Kommentare und Abschnitte freigeben. Diese Anleitung gilt ab Stand 16.12.2026 (unter ⚙ „16.12.-c“).</p>
+<h2 id="k0">Zugang und Anmeldung</h2>
+<ol>
+<li>Die Adresse der Browser-Version öffnen (<code>https://&lt;name&gt;.github.io/klsnote-web/</code>, den genauen Link gibt die Verwaltung). Am besten als Lesezeichen speichern.</li>
+<li><strong>Benutzername</strong> und, falls vergeben, <strong>PIN</strong> eingeben → <strong>Anmelden</strong>.</li>
+</ol>
+<p>Ein Google-Konto ist nicht nötig. Die Seite läuft in jedem Browser, auf PC, Mac und Smartphone.</p>
+<p><img alt="Anmeldung im Browser" src="img/a01.jpg" /></p>
+<h3>Kantonsmitarbeiter</h3>
+<p>Die Funktionen zum Freigeben sieht nur, wer in der Verwaltung das Häkchen <strong>📢 Kantonsmitarbeiter</strong> hat. Fehlen sie, die Verwaltung fragen.</p>
+<h3>Unterschiede zum Tablet</h3>
+<table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>Browser</th>
+<th>Tablet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dokumente laden</td>
+<td>erst beim Öffnen (☁ = noch nicht geladen)</td>
+<td>alle beim Synchronisieren</td>
+</tr>
+<tr>
+<td>Alles offline</td>
+<td>Häkchen unter ⚙ „Alle Dokumente in diesem Browser speichern“</td>
+<td>immer</td>
+</tr>
+<tr>
+<td>Volltextsuche</td>
+<td>nur geladene Dokumente</td>
+<td>alle Dokumente</td>
+</tr>
+<tr>
+<td>Eigene PDFs hochladen</td>
+<td>ja</td>
+<td>nein</td>
+</tr>
+<tr>
+<td>Favoriten</td>
+<td>pro Browser</td>
+<td>pro Tablet</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>automatisch (Seite mit Ctrl+F5 neu laden)</td>
+<td>Hinweis „Neue App-Version“</td>
+</tr>
+</tbody>
+</table>
+<p>Kommentare und eigene Abschnitte sind auf allen Geräten gleich.</p>
+<p><img alt="Dokumentliste im Browser" src="img/a02.jpg" /></p>
+<p>Die Bedienung im Dokument (Fahnen, Suche, Kommentare, Favoriten) ist wie auf dem Tablet; Details stehen <a href="tablet.html">in der Tablet-Anleitung</a>. Statt mit dem Finger arbeitest du mit der Maus: Text mit gedrückter Maustaste markieren, Zoomen mit Ctrl + Mausrad.</p>
+<h2 id="k1">Eigene Dokumente</h2>
+<p>Eigene PDFs sind zuerst <strong>privat</strong> (🔒): nur du siehst sie, auf all deinen Geräten, auch auf dem Tablet.</p>
+<h3>Hochladen</h3>
+<ul>
+<li><strong>⬆ PDF hochladen</strong> oben unter „📁 Meine Dokumente“ → eine oder mehrere Dateien wählen (je höchstens 30 MB), oder</li>
+<li>die PDFs vom Computer <strong>direkt auf eine Kategorie ziehen</strong>. Sie werden hochgeladen und gleich dort eingeordnet. Beim Ziehen erscheinen auch leere Kategorien, das Ziel wird grün.</li>
+</ul>
+<p>Ein Ladebalken zeigt Dateiname, Grösse und „Datei 2 von 5“.</p>
+<p><img alt="Meine Dokumente" src="img/a11.jpg" /></p>
+<h3>Einordnen</h3>
+<p>Ein bereits hochgeladenes Dokument mit der Maus auf eine andere Kategorie ziehen. Auf „📁 Meine Dokumente“ gezogen, ist es wieder nicht eingeordnet. Ohne Ziehen: ✏️ → <strong>Ablageort</strong> → Kategorie wählen → Speichern.</p>
+<p>Eingeordnete eigene Dokumente sehen aus wie die offiziellen, haben aber statt 📄 ein 🔒 (privat) oder 📢 (mit Kantonsmitarbeitern geteilt) sowie ✏️ und 🗑.</p>
+<h3>Bearbeiten, teilen, Freigabe beantragen</h3>
+<p>Über ✏️ öffnet sich das Fenster „Mein Dokument“:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Titel</td>
+<td>Name in der Liste</td>
+</tr>
+<tr>
+<td>Ablageort</td>
+<td>Kategorie im Baum</td>
+</tr>
+<tr>
+<td>Sichtbar für: 🔒 Nur für mich</td>
+<td>privat</td>
+</tr>
+<tr>
+<td>Sichtbar für: 📢 Kantonsmitarbeiter</td>
+<td>alle Kantonsmitarbeiter sehen das Dokument sofort (nur lesen), mit deinem Namen</td>
+</tr>
+<tr>
+<td>📨 Freigabe für alle beantragen</td>
+<td>die Verwaltung entscheidet, ob das Dokument für alle übernommen wird</td>
+</tr>
+<tr>
+<td>🗑 Löschen</td>
+<td>entfernt das Dokument</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Fenster Mein Dokument" src="img/a12.jpg" /></p>
+<p>Der Status des Antrags steht beim Dokument: 📨 Freigabe beantragt · ✕ Freigabe abgelehnt (mit Begründung). Wird der Antrag angenommen, erscheint das Dokument nach dem nächsten Veröffentlichen als offizielles Dokument bei allen.</p>
+<h2 id="k2">Kommentare und Abschnitte freigeben</h2>
+<p>Als Kantonsmitarbeiter wählst du beim Speichern eines Kommentars oder eigenen Abschnitts unter <strong>„Sichtbar für“</strong>, wer ihn sieht. Die Zeichen sind überall gleich:</p>
+<table>
+<thead>
+<tr>
+<th>Zeichen</th>
+<th>Sichtbar für</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔒 Nur für mich</td>
+<td>nur dich (Standard)</td>
+</tr>
+<tr>
+<td>📢 Nur für Kantonsmitarbeiter</td>
+<td>alle Benutzer mit dem Häkchen Kantonsmitarbeiter</td>
+</tr>
+<tr>
+<td>🌐 Für alle mit diesem Dokument</td>
+<td>alle, die das Dokument über ihre Gruppen bekommen</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Kommentar mit Auswahl Sichtbar für" src="img/a07.jpg" /></p>
+<ul>
+<li>Freigegebene Kommentare sind <strong>blau</strong>, private gelb. Andere sehen sie unter „📢 Freigegebene Kommentare“ mit deinem Namen.</li>
+<li>Freigegebene Abschnitte erscheinen bei den anderen im Reiter Lesezeichen unter „📢 Freigegebene Abschnitte“ und beim Dokument.</li>
+<li>Nur du als Verfasser kannst ändern, löschen oder wieder auf 🔒 stellen. Die Änderung wirkt bei allen.</li>
+<li>Neue Freigaben erscheinen bei den anderen beim nächsten Abgleich, spätestens nach 5 Minuten.</li>
+</ul>
+<p><img alt="Freigegebene Kommentare" src="img/a06.jpg" /></p>
+<h2 id="k3">Arbeiten im Dokument</h2>
+<h3>Fahnen der Abschnitte</h3>
+<ul>
+<li><strong>Einmal klicken</strong> auf eine Fahne zeigt nur diesen Abschnitt. Oben führt <strong>↩ Zurück zu „Dokumentname“</strong> an dieselbe Stelle im Dokument zurück.</li>
+<li><strong>Doppelklick</strong> auf eine Fahne, auf „⧉ Stelle 2 von 3“ oder auf den Titel öffnet das Menü: 📄 Im Spenderdokument öffnen · ✏️ Bearbeiten · 🗑 Abschnitt löschen bzw. ✕ Stelle entfernen. Bearbeiten und Löschen gibt es nur bei eigenen Abschnitten.</li>
+<li>Nach <strong>📄 Im Spenderdokument öffnen</strong> führt <strong>↩ Zurück zu „Multiabschnitt“</strong> zurück.</li>
+</ul>
+<p><img alt="Doppelklick-Menü einer Fahne" src="img/n01.jpg" /></p>
+<p><img alt="Zurück-Knopf nach dem Öffnen eines Abschnitts" src="img/n04.jpg" /></p>
+<h3>Eigene Abschnitte</h3>
+<p><strong>📍+</strong> → Art wählen (▬ Linie, ▭ Fenster, ✎ Freihand) → markieren → Name, <strong>Sichtbar für</strong> → Speichern. Mit <strong>＋ Weitere Stelle</strong> entsteht ein Multiabschnitt, auch über mehrere Dokumente.</p>
+<p>Im Bearbeiten-Fenster markiert <strong>📐 Bereich</strong> den Bereich einer Stelle neu: Das Dokument öffnet sich an der Stelle, du markierst neu, das Fenster kommt mit dem neuen Bereich zurück → Speichern. <strong>Abbrechen</strong> in der Markierleiste lässt alles, wie es war.</p>
+<p><img alt="Bearbeiten-Fenster mit Knopf Bereich" src="img/n03.jpg" /></p>
+<h3>Suchen</h3>
+<ul>
+<li>Suchfeld + <strong>Enter</strong>: Text in allen geladenen PDFs.</li>
+<li><strong>🔎</strong> im Dokument: Treffer gelb, mit ▲ ▼ weiter.</li>
+<li><strong>📑</strong>: Inhaltsverzeichnis, ein Klick springt zur Stelle.</li>
+</ul>
+<p><img alt="Inhaltsverzeichnis im Dokument" src="img/a04.jpg" /></p>
+<h2 id="k4">Vergleichen und Kommentare übernehmen</h2>
+<p>Mit <strong>⇄</strong> überträgst du deine Kommentare von einer alten in eine neue Fassung eines Dokuments, auch bei eigenen Dokumenten.</p>
+<ol>
+<li><strong>⇄</strong> oben in der Liste klicken (oder in der Kommentar-Leiste „⇄ In neue Fassung übernehmen …“).</li>
+<li>Altes und neues Dokument wählen (⇅ tauscht) → <strong>Vergleichen</strong>.</li>
+<li>Jeden Kommentar prüfen: ✓ gleiche Stelle · ↕ verschoben · ⚠ Text nicht gefunden · ＝ schon vorhanden.</li>
+<li>Falls nötig neu setzen: 🔤 Text neu markieren, 🖍 Bereich neu ziehen oder 📍 Neu setzen. ↺ Automatisch stellt den Vorschlag wieder her.</li>
+<li><strong>✓ … übernehmen</strong>.</li>
+</ol>
+<p>Freigaben (📢/🌐) und das ursprüngliche Datum bleiben erhalten. Freigegebene Kommentare anderer werden nicht übernommen.</p>
+<p><img alt="Vergleich: Auswahl" src="img/a13.jpg" /></p>
+<p><img alt="Vergleich: Alt und Neu" src="img/a14.jpg" /></p>
+<h2 id="k5">Tipps und Probleme</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Was tun</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ein Knopf reagiert nicht oder Neues fehlt</td>
+<td><strong>Ctrl+F5</strong> drücken; unter ⚙ muss der aktuelle Stand stehen</td>
+</tr>
+<tr>
+<td>Dokument zeigt ☁</td>
+<td>wird beim Öffnen geladen, Internet nötig</td>
+</tr>
+<tr>
+<td>Offline arbeiten</td>
+<td>unter ⚙ „Alle Dokumente in diesem Browser speichern“ anhaken</td>
+</tr>
+<tr>
+<td>Freigabe-Auswahl fehlt</td>
+<td>Häkchen Kantonsmitarbeiter fehlt – Verwaltung fragen</td>
+</tr>
+<tr>
+<td>Hochladen bricht ab</td>
+<td>Datei unter 30 MB? Internet stabil? Erneut versuchen</td>
+</tr>
+<tr>
+<td>Smartphone</td>
+<td>Die Kopfzeile ordnet sich neu, alles bleibt bedienbar</td>
+</tr>
+</tbody>
+</table>
+<p>Die Browser-Daten (geladene PDFs, Favoriten) gehören zum jeweiligen Browser. Kommentare, eigene Abschnitte und eigene Dokumente liegen auf dem Server und erscheinen überall.</p></main></body></html>

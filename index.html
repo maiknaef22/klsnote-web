@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>KLSnote</title>
+  <link rel="stylesheet" href="app.css?v=1812a">
+  <script src="config.js"></script>
+</head>
+<body>
+
+  <!-- Einrichtung -->
+  <section id="setup" class="screen hidden">
+    <div class="card">
+      <h1>KLSnote</h1>
+      <p style="color:var(--muted);margin-top:-8px">Bitte mit deinem Benutzernamen oder deiner E-Mail-Adresse anmelden.</p>
+      <label>Benutzername oder E-Mail-Adresse
+        <input id="userInput" type="email" inputmode="email" placeholder="z. B. hans.muster oder hans@firma.ch" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username">
+      </label>
+      <label id="pinRow">PIN (falls vergeben)
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="leer lassen, wenn kein PIN" autocomplete="off">
+      </label>
+      <details>
+        <summary>Server (normalerweise nicht ändern)</summary>
+        <label>Web-App-URL
+          <input id="urlInput" autocomplete="off">
+        </label>
+      </details>
+      <label id="keepAllRow" class="check hidden"><input id="keepAll" type="checkbox"> Alle Dokumente in diesem Browser speichern<small>für Offline-Nutzung und die Suche in allen Dokumenten. Ohne Haken wird ein Dokument erst beim Öffnen geladen.</small></label>
+      <p id="setupMsg" class="msg"></p>
+      <p id="appVer" style="color:var(--muted);font-size:13px;margin:0"></p>
+      <div class="row">
+        <button id="setupCancel" class="secondary hidden">Abbrechen</button>
+        <button id="setupSave">Anmelden</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dokumentliste -->
+  <section id="main" class="screen hidden">
+    <header>
+      <h1>KLSnote</h1>
+      <div class="tabs">
+        <button id="tabDocs" class="tab on">Dokumente</button>
+        <button id="tabBms" class="tab">🔖 Lesezeichen</button>
+        <button id="tabFav" class="tab">⭐ Favoriten</button>
+      </div>
+      <button id="viewBtn" class="secondary viewbtn" title="Als Kacheln anzeigen">▦</button>
+      <button id="cmpBtn" class="secondary viewbtn" title="Zwei Dokumente vergleichen – Kommentare in die neue Fassung übernehmen">⇄</button>
+      <input id="search" type="search" placeholder="Suchen …">
+      <span id="userBadge" class="userbadge hidden"></span>
+      <span id="status"></span>
+      <button id="syncBtn" title="Jetzt synchronisieren">⟳</button>
+      <button id="helpBtn" class="secondary" title="Anleitung">ⓘ</button>
+      <button id="settingsBtn" class="secondary" title="Benutzer / Einstellungen">⚙</button>
+    </header>
+    <div id="updBar" class="updbar hidden"></div>
+    <div id="list"></div>
+  </section>
+
+  <!-- PDF-Ansicht -->
+  <section id="viewer" class="screen hidden">
+    <header>
+      <button id="backBtn" class="secondary">‹ Zurück</button>
+      <button id="favBtn" class="secondary favbtn" title="Zu Favoriten">☆</button>
+      <button id="mkBtn" class="secondary mkbtn" title="Eigenen Abschnitt markieren: Anfang und Ende antippen">📍+</button>
+      <button id="noteBtn" class="secondary notebtn" title="Meine Kommentare">💬</button>
+      <button id="findBtn" class="secondary findbtn" title="Im Dokument suchen">🔎</button>
+      <button id="tocBtn" class="secondary tocbtn" title="Inhaltsverzeichnis">📑</button>
+      <h2 id="docTitle"></h2>
+      <button id="wholeBtn" class="secondary hidden">Ganzes Dokument</button>
+      <button id="retBtn" class="secondary hidden"></button>
+      <button id="fullBtn" class="secondary hidden">⤢ Vollbild</button>
+      <button id="lockBtn" class="secondary lockbtn" title="Seitensperre">📄 1 Seite</button>
+      <button id="zoomOut" class="secondary">−</button>
+      <span id="zoomVal">100 %</span>
+      <button id="zoomIn" class="secondary">+</button>
+    </header>
+    <div id="findBar" class="hidden"><input id="findQ" type="search" placeholder="Im Dokument suchen …" enterkeyhint="search" autocomplete="off"><button id="findPrev" class="secondary" title="Vorheriger Treffer">▲</button><button id="findNext" class="secondary" title="Nächster Treffer">▼</button><span id="findN"></span><button id="findClose" class="secondary" title="Suche schliessen">✕</button></div>
+    <div id="legend" class="legend hidden"></div>
+    <div id="pages"></div>
+    <div id="pgBar" class="hidden"><input id="pgSlider" type="range" min="1" max="1" value="1" aria-label="Seite wählen"><span id="pgLabel">Seite 1</span></div>
+    <aside id="notePanel" class="hidden"></aside>
+    <aside id="tocPanel" class="hidden"></aside>
+    <div id="placeHint" class="hidden"><span>💬 Tippe auf die Stelle im Dokument, wo der Kommentar hin soll.</span><button id="placeCancel" class="secondary">Abbrechen</button></div>
+    <div id="mkLine" class="hidden" data-label="▶ Anfang"></div>
+    <div id="mkBar" class="hidden"><span id="mkText"></span><button id="mkUndo" class="secondary hidden">↶ Punkt zurück</button><button id="mkOk">Anfang hier</button><button id="mkCancel" class="secondary">Abbrechen</button></div>
+    <div id="mkMenu" class="hidden">
+      <b>📍 Neuer Abschnitt – wie markieren?</b>
+      <button data-kind="line"><span>▬</span> Linie<small>von – bis, auch über mehrere Seiten</small></button>
+      <button data-kind="rect"><span>▭</span> Fenster<small>Rechteck über die Stelle ziehen</small></button>
+      <button data-kind="poly"><span>✎</span> Freihand<small>Punkte rund um die Stelle antippen</small></button>
+    </div>
+  </section>
+
+  <div id="noteDlg" class="hidden">
+    <div class="ndbox">
+      <h3>💬 Kommentar</h3>
+      <p id="noteWhere" class="ndwhere"></p>
+      <p id="noteQuote" class="ndquote hidden"></p>
+      <p id="noteAuthor" class="ndauthor hidden"></p>
+      <textarea id="noteText" rows="6" placeholder="Dein Kommentar … (nur für dich sichtbar)"></textarea>
+      <label id="noteShareRow" class="ndshare hidden">Sichtbar für <select id="noteShare"></select></label>
+      <p id="noteDate" class="nddate"></p>
+      <div class="row"><button id="noteDel" class="secondary danger">🗑 Löschen</button><span style="flex:1"></span><button id="noteCancel" class="secondary">Abbrechen</button><button id="noteSave">Speichern</button></div>
+    </div>
+  </div>
+  <div id="bmDlg" class="hidden">
+    <div class="ndbox">
+      <div class="bmdbody"></div>
+      <div class="row"><button id="bmDel" class="secondary danger hidden">🗑 Löschen</button><span style="flex:1"></span>
+        <button id="bmCancel" class="secondary">Abbrechen</button><button id="bmMore" class="secondary" title="Noch eine Stelle markieren – auch in einem anderen Dokument">＋ Weitere Stelle</button><button id="bmSave">Speichern</button></div>
+    </div>
+  </div>
+  <div id="udDlg" class="hidden">
+    <div class="ndbox">
+      <div class="uddbody"></div>
+      <div class="row"><button id="udDel" class="secondary danger">🗑 Löschen</button><span style="flex:1"></span>
+        <button id="udCancel" class="secondary">Abbrechen</button><button id="udSave">Speichern</button></div>
+    </div>
+  </div>
+  <!-- Vergleich: Kommentare in eine neue Fassung übernehmen -->
+  <div id="cmpDlg" class="hidden">
+    <div class="ndbox">
+      <h3>⇄ Dokumente vergleichen</h3>
+      <p class="ndwhere">Deine Kommentare aus dem alten Dokument werden im neuen an derselben Stelle eingesetzt. Danach prüfst du nebeneinander, ob sie noch passen.</p>
+      <label class="cmpf"><span>Altes Dokument (mit deinen Kommentaren)</span><select id="cmpOldSel"></select></label>
+      <div class="cmpswap"><button id="cmpSwap" class="secondary" title="Tauschen">⇅</button></div>
+      <label class="cmpf"><span>Neues Dokument</span><select id="cmpNewSel"></select></label>
+      <p id="cmpDlgMsg" class="cmpmsg"></p>
+      <div class="row"><span style="flex:1"></span><button id="cmpDlgCancel" class="secondary">Abbrechen</button><button id="cmpGo">⇄ Vergleichen</button></div>
+    </div>
+  </div>
+  <div id="cmpView" class="hidden">
+    <div class="cmpbar">
+      <b class="cmpttl">⇄ Vergleich</b><span id="cmpInfo" class="cmpinfo"></span><span style="flex:1"></span>
+      <label class="cmpsync"><input type="checkbox" id="cmpSync" checked> gleich scrollen</label>
+      <label class="cmpsync"><input type="checkbox" id="cmpDelOld"> alte Kommentare danach löschen</label>
+      <button id="cmpClose" class="secondary">✕ Schliessen</button><button id="cmpApply">✓ Übernehmen</button>
+    </div>
+    <div id="cmpHint" class="hidden"><span>📍 Tippe im <b>neuen</b> Dokument auf den Anfang der Stelle, wo der Kommentar hin soll.</span><button id="cmpHintCancel" class="secondary">Abbrechen</button></div>
+    <div class="cmpmain">
+      <div id="cmpList" class="cmplist"></div>
+      <div id="cmpOld" class="cmppane"><div class="cmphd"></div><div class="cmppages"></div></div>
+      <div id="cmpNew" class="cmppane"><div class="cmphd"></div><div class="cmppages"></div></div>
+    </div>
+  </div>
+  <button id="selBtn" class="hidden">💬 Kommentieren</button>
+  <div id="syncToast"></div>
+  <script type="module" src="app.js?v=1812a"></script>
+  <div id="helpView" class="hidden">
+    <div class="helpbar"><b>ⓘ Anleitung</b><span class="grow"></span><button id="helpClose" class="secondary">✕ Schliessen</button></div>
+    <iframe id="helpFrame" title="Anleitung"></iframe>
+  </div>
+</body>
+</html>
